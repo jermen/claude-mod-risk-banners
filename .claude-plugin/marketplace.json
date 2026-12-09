@@ -1,0 +1,5 @@
+{
+  "name": "claude-mod-risk-banners",
+  "owner": { "name": "jermen" },
+  "plugins": [{ "name": "risk-banners", "source": "./" }]
+}
