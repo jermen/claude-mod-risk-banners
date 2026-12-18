@@ -1,15 +1,17 @@
 import type { Register } from 'claude-code'
 
 // A risk banner is written in a reply as one top-level blockquote line:
-//   > 🛑 **STOP: …**   > ⏸️ **HOLD: …**   > ⚠️ **WARNING: …**   > ✅ **GO: …**
+//   > 🛑 **STOP: …**   > 🔺 **HOLD: …**   > ⚠️ **WARNING: …**   > ✅ **GO: …**
+// The older HOLD form `> ⏸️ **HOLD: …**` is still read.
 // Markdown has no color, so the reply's text is rewritten for drawing only: each
 // banner line becomes a `riskbanner` fence, and that fence is drawn as a frame.
 
-// HOLD and WARNING use the bare glyph, without the emoji variation selector:
-// terminals and tmux disagree on that pair's width, which would bend the frame.
+// WARNING uses the bare glyph, without the emoji variation selector: terminals
+// and tmux disagree on that pair's width, which would bend the frame. 🔺, like
+// 🛑 and ✅, is an emoji by default and two cells wide everywhere.
 const LEVELS = {
   STOP: { color: '#ff4d4f', icon: '🛑' },
-  HOLD: { color: '#4da3ff', icon: '⏸' },
+  HOLD: { color: '#ff4d4f', icon: '🔺' },
   WARNING: { color: '#ffb020', icon: '⚠' },
   GO: { color: '#3fca6b', icon: '✅' },
 } as const
@@ -19,7 +21,7 @@ type Level = keyof typeof LEVELS
 type Banner = { level: Level; text: string }
 
 const BANNER_LINE =
-  /^>[ \t]*(?:🛑|⏸️?|⚠️?|✅)[ \t]*(?:\*\*)?[ \t]*(STOP|HOLD|WARNING|GO):[ \t]*(.*)$/u
+  /^>[ \t]*(?:🛑|🔺|⏸️?|⚠️?|✅)[ \t]*(?:\*\*)?[ \t]*(STOP|HOLD|WARNING|GO):[ \t]*(.*)$/u
 
 const FENCE_MARK = /^ {0,3}(`{3,}|~{3,})/
 
