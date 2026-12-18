@@ -10,7 +10,7 @@ in the color of the level.
 | Line in the reply       | Drawn as         |
 | ----------------------- | ---------------- |
 | `> 🛑 **STOP: …**`      | red `#ff4d4f`    |
-| `> ⏸️ **HOLD: …**`      | blue `#4da3ff`   |
+| `> 🔺 **HOLD: …**`      | red `#ff4d4f`    |
 | `> ⚠️ **WARNING: …**`   | amber `#ffb020`  |
 | `> ✅ **GO: …**`        | green `#3fca6b`  |
 
@@ -44,10 +44,10 @@ example in `CLAUDE.md`:
 ## Risk banners
 
 When a step could cause an outage, break redundancy or undo someone else's work,
-start the reply with one bold blockquote line per risk:
+write one bold blockquote line per risk, right above the question it bears on:
 
 - `> 🛑 **STOP: …**` for a no-go
-- `> ⏸️ **HOLD: …**` for "not now"
+- `> 🔺 **HOLD: …**` for "not now"
 - `> ⚠️ **WARNING: …**` for "allowed, but look twice"
 - `> ✅ **GO: …**` for a clear yes after the checks
 
@@ -57,14 +57,16 @@ Leave a blank line between two banners.
 ## What to expect
 
 - A banner is one top-level line: `>`, the emoji, then `STOP:`, `HOLD:`,
-  `WARNING:` or `GO:`. The bold marks are optional.
+  `WARNING:` or `GO:`. The bold marks are optional. The older HOLD form
+  `> ⏸️ **HOLD: …**` is still read and drawn like the new one.
 - A banner inside a list or a code fence is left as written.
 - While a reply is streaming the line shows as a quote. It becomes a frame once
   the reply is complete.
 - Only the terminal draws frames. The desktop and mobile apps keep the quote.
 - The stored reply and `/copy` keep the original markdown.
-- HOLD and WARNING are drawn with the narrow glyphs `⏸` and `⚠`. Terminals and
-  tmux disagree on the width of the emoji forms, which would bend the frame.
+- WARNING is drawn with the narrow glyph `⚠`. Terminals and tmux disagree on the
+  width of its emoji form, which would bend the frame.
+- HOLD and STOP share the red; the icon and the word tell them apart.
 
 ## Changing the colors
 
@@ -77,4 +79,4 @@ claude plugin validate .
 claude plugin test .
 ```
 
-Written against Claude Code 2.1.341.
+Written against Claude Code 2.1.341, tested on 2.1.353.

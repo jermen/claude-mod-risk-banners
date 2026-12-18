@@ -4,7 +4,9 @@ const REPLY = [
   '> 🛑 **STOP: restarting `etcd-2` breaks quorum — 1 of 3 members would be left.**',
   '',
   '> ⚠️ **WARNING: the apply reverts 2 hand-made deny rules.**',
-  '> ⏸️ **HOLD: the backup is still running, 62 % of 245 GB done.**',
+  '> 🔺 **HOLD: the backup is still running, 62 % of 245 GB done.**',
+  '',
+  '> ⏸️ **HOLD: the older form is still read.**',
   '',
   'Plan:',
   '',
@@ -64,15 +66,16 @@ test('banner lines become fences on the terminal, and only there', async ($, on)
     '```riskbanner\n⚠ WARNING: the apply reverts 2 hand-made deny rules.\n```',
   )
   expect(drawn).toContain(
-    '```riskbanner\n⏸ HOLD: the backup is still running, 62 % of 245 GB done.\n```',
+    '```riskbanner\n🔺 HOLD: the backup is still running, 62 % of 245 GB done.\n```',
   )
+  expect(drawn).toContain('```riskbanner\n🔺 HOLD: the older form is still read.\n```')
   expect(drawn).toContain('```riskbanner\n✅ GO: MR !45 is approvable.\n```')
   // A banner quoted in a list or inside a code fence is left as written.
   expect(drawn).toContain('- `> 🛑 **STOP: …**` in a list stays as written')
   expect(drawn).toContain(
     '```text\n> ✅ **GO: stays as written inside a code fence**\n```',
   )
-  expect(drawn.split('```riskbanner').length - 1).toBe(4)
+  expect(drawn.split('```riskbanner').length - 1).toBe(5)
 })
 
 test('a reply without a banner goes to the engine untouched', async ($, on) => {
@@ -100,7 +103,7 @@ test('a reply without a banner goes to the engine untouched', async ($, on) => {
 test('each level draws a frame and words in its own color', async $ => {
   const levels = [
     ['🛑 STOP: restarting `etcd-2` breaks quorum', '#ff4d4f', /STOP: restarting etcd-2 breaks quorum/],
-    ['⏸ HOLD: the backup is still running', '#4da3ff', /HOLD: the backup is still running/],
+    ['🔺 HOLD: the backup is still running', '#ff4d4f', /HOLD: the backup is still running/],
     ['⚠ WARNING: 2 deny rules go away', '#ffb020', /WARNING: 2 deny rules go away/],
     ['✅ GO: all 5 pre-checks passed', '#3fca6b', /GO: all 5 pre-checks passed/],
   ] as const
